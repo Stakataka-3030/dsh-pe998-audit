@@ -75,6 +75,16 @@ In this audit, V4 Pro (max) succeeded in three modes at 46.7â€“101.9 min / 125Kâ
 - This project involves a Project Euler 101+ problem (998); the report contains the answer and solution ideas. **Respect the Project Euler terms of use; do not redistribute the solution.**
 - This repository does **not** contain the models' solution code artifacts (framework, stats and report only).
 
+
+## Disclaimer
+
+1. **Unofficial evaluation**: This audit was designed, executed, reviewed and written by an independent AI agent (Codex). It has no affiliation with or commission from DeepSeek, OpenCode, GitHub, any model vendor, or the authors of the plugins referenced in this repository.
+2. **Time & environment**: Results reflect single (or limited) runs on 2026-08-15, opencode-go / deepseek-v4-pro / reasoning_effort=max, Windows. Models and platforms may change at any time; reproducibility is not guaranteed.
+3. **Not advice**: Comparisons, cost estimates and conclusions herein are neither recommendations nor disparagement of any model, plugin, service, or subscription plan. Verify independently for your own use case.
+4. **Data limits**: Costs are estimated at official API rates; actual subscription billing differs. Network reference data belongs to its original sources and is cited here for reference only.
+5. **Compliance**: This repository involves a Project Euler 101+ problem (998) and contains the answer and solution ideas. Respect the Project Euler terms of use; the publisher is not responsible for unauthorized redistribution by others.
+6. **Liability**: Use of any content in this repository is at your own risk and discretion.
+
 ## License
 
 Report & data: CC BY 4.0; scripts: MIT

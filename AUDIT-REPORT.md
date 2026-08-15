@@ -3,6 +3,13 @@
 
 > 本评测由独立 AI 代理（Codex）设计、执行、复核并撰写，非 DeepSeek / OpenCode / 任何模型厂商的官方评测。
 
+## 0. 免责声明
+
+1. 非官方评测：本报告由独立 AI 代理（Codex）设计、执行、复核并撰写，与任何厂商/插件作者无隶属关系。
+2. 结果仅代表 2026-08-15、特定环境（opencode-go / deepseek-v4-pro / max / Windows）的有限次数运行，不保证可复现。
+3. 不构成对任何模型、插件或服务的推荐/贬损；成本为官方单价折算，实际订阅另计。
+4. 涉及 Project Euler 101+（998），请遵守其使用条款；发布者不对违规扩散负责。
+
 ## 0. 摘要（简要说明）
 
 对 DeepSeek Harness（DSH）四种运行模式——本体 Standard、xiaobright 插件 Anchored Standard / Zero Anchored Standard、yjh051108 插件 Router Standard——使用 Project Euler 998（Squaring the Triangle，求 T(10^6)）作为"短途极难"基准，在 opencode-go / deepseek-v4-pro / reasoning_effort=max 下四路并行隔离评测。
