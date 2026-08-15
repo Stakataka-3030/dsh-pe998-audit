@@ -1,0 +1,183 @@
+{
+ "mode": "zero",
+ "event_count": 9233,
+ "event_types": {
+  "session": 1,
+  "permission/preset": 1,
+  "sandbox/mode": 1,
+  "approval/policy": 1,
+  "agent-preset/selected": 1,
+  "agent/inbox/spliced": 4,
+  "turn/start": 2,
+  "step/start": 163,
+  "user/message": 2,
+  "request/header": 2,
+  "request/context": 1,
+  "assistant/chunk": 1757,
+  "reasoning-chunks": 5370,
+  "text-chunks": 8,
+  "assistant/message": 163,
+  "step/end": 163,
+  "turn/end": 2,
+  "session/title": 2,
+  "session/title-llm-request": 1,
+  "tool-call-chunks": 1262,
+  "tool/call": 161,
+  "tool/result": 161,
+  "llm/retry": 2,
+  "llm/retry-started": 2
+ },
+ "assistant_messages": 119,
+ "total_assistant_chars": 317182,
+ "tool_calls": 161,
+ "tool_counter": {
+  "pwsh": 81,
+  "read": 2,
+  "write": 68,
+  "edit": 10
+ },
+ "signals": {
+  "we(lower)": 116,
+  "We(cap)": 261,
+  "let me": 1,
+  "let's": 29,
+  "our": 91,
+  "The(cap)": 116,
+  "I(cap)": 34,
+  "I'm": 1,
+  "I'll": 2,
+  "you": 1,
+  "we'll": 0,
+  "we're": 0,
+  "the model": 0,
+  "assistant": 0,
+  "user": 1,
+  "think": 10,
+  "verify": 75,
+  "check": 99,
+  "guess": 0,
+  "hypothes": 0
+ },
+ "highfreq": [
+  [
+   "corner",
+   606
+  ],
+  [
+   "integer",
+   578
+  ],
+  [
+   "axis",
+   521
+  ],
+  [
+   "let's",
+   520
+  ],
+  [
+   "side",
+   520
+  ],
+  [
+   "candidate",
+   409
+  ],
+  [
+   "triangle",
+   398
+  ],
+  [
+   "square",
+   365
+  ],
+  [
+   "min",
+   350
+  ],
+  [
+   "base",
+   349
+  ],
+  [
+   "max",
+   339
+  ],
+  [
+   "maybe",
+   324
+  ],
+  [
+   "sides",
+   290
+  ],
+  [
+   "width",
+   269
+  ],
+  [
+   "global",
+   266
+  ],
+  [
+   "edge",
+   263
+  ],
+  [
+   "need",
+   223
+  ],
+  [
+   "right",
+   219
+  ],
+  [
+   "diagonal",
+   202
+  ],
+  [
+   "cos",
+   200
+  ],
+  [
+   "one",
+   192
+  ],
+  [
+   "local",
+   192
+  ],
+  [
+   "triangles",
+   191
+  ],
+  [
+   "vertex",
+   186
+  ],
+  [
+   "orientation",
+   185
+  ],
+  [
+   "valid",
+   180
+  ],
+  [
+   "candidates",
+   177
+  ],
+  [
+   "two",
+   176
+  ],
+  [
+   "top",
+   173
+  ],
+  [
+   "inside",
+   167
+  ]
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "mode": "anchored",
+ "event_count": 8127,
+ "event_types": {
+  "session": 1,
+  "permission/preset": 1,
+  "sandbox/mode": 1,
+  "approval/policy": 1,
+  "agent-preset/selected": 1,
+  "agent/inbox/spliced": 8,
+  "turn/start": 1,
+  "step/start": 98,
+  "user/message": 4,
+  "session/title": 2,
+  "request/header": 2,
+  "request/context": 1,
+  "session/title-llm-request": 1,
+  "assistant/chunk": 1294,
+  "reasoning-chunks": 5436,
+  "tool-call-chunks": 871,
+  "assistant/message": 98,
+  "tool/call": 97,
+  "tool/result": 97,
+  "step/end": 98,
+  "llm/retry": 1,
+  "llm/retry-started": 1,
+  "text-chunks": 11,
+  "turn/end": 1
+ },
+ "assistant_messages": 76,
+ "total_assistant_chars": 311784,
+ "tool_calls": 97,
+ "tool_counter": {
+  "pwsh": 49,
+  "write": 31,
+  "edit": 7,
+  "bash": 1,
+  "job_output": 8,
+  "read": 1
+ },
+ "signals": {
+  "we(lower)": 121,
+  "We(cap)": 259,
+  "let me": 0,
+  "let's": 18,
+  "our": 91,
+  "The(cap)": 93,
+  "I(cap)": 37,
+  "I'm": 0,
+  "I'll": 0,
+  "you": 0,
+  "we'll": 0,
+  "we're": 1,
+  "the model": 0,
+  "assistant": 0,
+  "user": 0,
+  "think": 3,
+  "verify": 54,
+  "check": 95,
+  "guess": 0,
+  "hypothes": 0
+ },
+ "highfreq": [
+  [
+   "side",
+   593
+  ],
+  [
+   "integer",
+   458
+  ],
+  [
+   "let's",
+   408
+  ],
+  [
+   "maybe",
+   374
+  ],
+  [
+   "candidate",
+   374
+  ],
+  [
+   "max",
+   350
+  ],
+  [
+   "mbs",
+   346
+  ],
+  [
+   "cos",
+   325
+  ],
+  [
+   "square",
+   309
+  ],
+  [
+   "triangle",
+   308
+  ],
+  [
+   "exact",
+   275
+  ],
+  [
+   "sin",
+   241
+  ],
+  [
+   "sides",
+   237
+  ],
+  [
+   "need",
+   229
+  ],
+  [
+   "edge",
+   211
+  ],
+  [
+   "type",
+   201
+  ],
+  [
+   "orientation",
+   198
+  ],
+  [
+   "two",
+   175
+  ],
+  [
+   "angle",
+   174
+  ],
+  [
+   "actual",
+   171
+  ],
+  [
+   "other",
+   168
+  ],
+  [
+   "length",
+   165
+  ],
+  [
+   "each",
+   165
+  ],
+  [
+   "projection",
+   164
+  ],
+  [
+   "altitude",
+   163
+  ],
+  [
+   "base",
+   161
+  ],
+  [
+   "leg",
+   157
+  ],
+  [
+   "odd",
+   156
+  ],
+  [
+   "pair",
+   150
+  ],
+  [
+   "min",
+   145
+  ]
+ ]
+}

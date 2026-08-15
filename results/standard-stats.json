@@ -1,0 +1,182 @@
+{
+ "mode": "standard",
+ "event_count": 11840,
+ "event_types": {
+  "session": 1,
+  "permission/preset": 1,
+  "sandbox/mode": 1,
+  "approval/policy": 1,
+  "agent/inbox/spliced": 10,
+  "turn/start": 1,
+  "step/start": 89,
+  "user/message": 6,
+  "session/title": 2,
+  "request/header": 1,
+  "request/context": 1,
+  "session/title-llm-request": 1,
+  "assistant/chunk": 1509,
+  "reasoning-chunks": 8278,
+  "tool-call-chunks": 1448,
+  "assistant/message": 89,
+  "tool/call": 99,
+  "tool/result": 99,
+  "step/end": 89,
+  "text-chunks": 113,
+  "turn/end": 1
+ },
+ "assistant_messages": 51,
+ "total_assistant_chars": 577833,
+ "tool_calls": 99,
+ "tool_counter": {
+  "pwsh": 49,
+  "write": 22,
+  "edit": 20,
+  "job_output": 5,
+  "job_kill": 1,
+  "read": 2
+ },
+ "signals": {
+  "we(lower)": 144,
+  "We(cap)": 27,
+  "let me": 239,
+  "let's": 7,
+  "our": 12,
+  "The(cap)": 403,
+  "I(cap)": 441,
+  "I'm": 18,
+  "I'll": 64,
+  "you": 1,
+  "we'll": 4,
+  "we're": 7,
+  "the model": 0,
+  "assistant": 0,
+  "user": 0,
+  "think": 143,
+  "verify": 66,
+  "check": 488,
+  "guess": 3,
+  "hypothes": 12
+ },
+ "highfreq": [
+  [
+   "let",
+   977
+  ],
+  [
+   "min",
+   904
+  ],
+  [
+   "case",
+   852
+  ],
+  [
+   "hmm",
+   634
+  ],
+  [
+   "square",
+   586
+  ],
+  [
+   "triangle",
+   570
+  ],
+  [
+   "cos",
+   540
+  ],
+  [
+   "wait",
+   527
+  ],
+  [
+   "max",
+   524
+  ],
+  [
+   "check",
+   502
+  ],
+  [
+   "exact",
+   468
+  ],
+  [
+   "integer",
+   446
+  ],
+  [
+   "side",
+   433
+  ],
+  [
+   "also",
+   389
+  ],
+  [
+   "sin",
+   363
+  ],
+  [
+   "balanced",
+   352
+  ],
+  [
+   "m'",
+   340
+  ],
+  [
+   "aa",
+   324
+  ],
+  [
+   "triangles",
+   311
+  ],
+  [
+   "need",
+   304
+  ],
+  [
+   "minsquare",
+   300
+  ],
+  [
+   "candidates",
+   272
+  ],
+  [
+   "vertex",
+   256
+  ],
+  [
+   "actually",
+   249
+  ],
+  [
+   "corner",
+   244
+  ],
+  [
+   "edge",
+   240
+  ],
+  [
+   "candidate",
+   231
+  ],
+  [
+   "since",
+   224
+  ],
+  [
+   "family",
+   219
+  ],
+  [
+   "conditions",
+   214
+  ]
+ ]
+}

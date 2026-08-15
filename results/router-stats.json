@@ -1,0 +1,184 @@
+{
+ "mode": "router",
+ "event_count": 12366,
+ "event_types": {
+  "session": 1,
+  "permission/preset": 1,
+  "sandbox/mode": 1,
+  "approval/policy": 1,
+  "agent-preset/selected": 1,
+  "agent/inbox/spliced": 2,
+  "turn/start": 1,
+  "step/start": 104,
+  "user/message": 1,
+  "session/title": 2,
+  "request/header": 2,
+  "request/context": 1,
+  "session/title-llm-request": 1,
+  "assistant/chunk": 1494,
+  "reasoning-chunks": 8938,
+  "tool-call-chunks": 1330,
+  "assistant/message": 104,
+  "tool/call": 104,
+  "tool/result": 104,
+  "step/end": 104,
+  "text-chunks": 66,
+  "llm/retry": 1,
+  "llm/retry-started": 1,
+  "turn/end": 1
+ },
+ "assistant_messages": 60,
+ "total_assistant_chars": 620738,
+ "tool_calls": 104,
+ "tool_counter": {
+  "pwsh": 47,
+  "write": 34,
+  "edit": 20,
+  "read": 2,
+  "grep": 1
+ },
+ "signals": {
+  "we(lower)": 144,
+  "We(cap)": 20,
+  "let me": 167,
+  "let's": 9,
+  "our": 7,
+  "The(cap)": 450,
+  "I(cap)": 405,
+  "I'm": 15,
+  "I'll": 46,
+  "you": 3,
+  "we'll": 0,
+  "we're": 2,
+  "the model": 9,
+  "assistant": 0,
+  "user": 0,
+  "think": 96,
+  "verify": 87,
+  "check": 316,
+  "guess": 3,
+  "hypothes": 28
+ },
+ "highfreq": [
+  [
+   "square",
+   1011
+  ],
+  [
+   "side",
+   881
+  ],
+  [
+   "min",
+   850
+  ],
+  [
+   "let",
+   836
+  ],
+  [
+   "max",
+   836
+  ],
+  [
+   "integer",
+   736
+  ],
+  [
+   "hmm",
+   736
+  ],
+  [
+   "triangle",
+   656
+  ],
+  [
+   "cos",
+   614
+  ],
+  [
+   "corner",
+   575
+  ],
+  [
+   "flush",
+   505
+  ],
+  [
+   "sin",
+   504
+  ],
+  [
+   "sides",
+   441
+  ],
+  [
+   "wait",
+   440
+  ],
+  [
+   "triangles",
+   384
+  ],
+  [
+   "candidate",
+   369
+  ],
+  [
+   "check",
+   334
+  ],
+  [
+   "exact",
+   329
+  ],
+  [
+   "maybe",
+   323
+  ],
+  [
+   "minimum",
+   301
+  ],
+  [
+   "edge",
+   297
+  ],
+  [
+   "vertex",
+   297
+  ],
+  [
+   "bounding",
+   291
+  ],
+  [
+   "candidates",
+   285
+  ],
+  [
+   "type",
+   255
+  ],
+  [
+   "also",
+   254
+  ],
+  [
+   "each",
+   250
+  ],
+  [
+   "need",
+   248
+  ],
+  [
+   "sinc",
+   245
+  ],
+  [
+   "actually",
+   233
+  ]
+ ]
+}
