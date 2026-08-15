@@ -1,0 +1,84 @@
+# DSH × PE998 Four-Mode Evaluation Audit
+
+An independent audit of **four DeepSeek Harness (DSH) modes** on **Project Euler 998 (Squaring the Triangle)**.
+Task: find T(10^6) (sum of perimeters of non-congruent integer-sided triangles whose minimum bounding square has integer side length ≤ n).
+Reference answer: **4439835458570** (verified from two independent sources).
+
+> [中文版 README](README.md)
+
+## Modes under test
+
+| Mode | Source |
+|---|---|
+| Standard | DeepSeek Harness official mode |
+| Anchored Standard | [xiaobright/dsh-anchored-standard](https://github.com/xiaobright/dsh-anchored-standard) |
+| Zero Anchored Standard | xiaobright variant (zero-injection) |
+| Router Standard | [yjh051108/dsh-router-standard](https://github.com/yjh051108/dsh-router-standard) |
+
+## Results summary
+
+| Item | Standard | Anchored | Zero Anchored | Router |
+|---|---|---|---|---|
+| Result | ✅ PASS | ✅ PASS | ✅ PASS | ❌ aborted |
+| Steps | 89 | 98 | 163 | 104 |
+| Output tokens | 272,418 | **125,586** | 133,960 | 274,098 |
+| Wall time | 101.9m | **46.7m** | 53.7m | 160.1m |
+| Est. cost* | ¥7.04 | **¥3.43** | ¥4.24 | ¥8.74 |
+| Verification | adequate | **optimal** | excessive | misdirected |
+| Thinking style | I / let me | We / our | We / let's | I / let me |
+
+\* Cost estimated at official DeepSeek API rates (cache-hit ¥0.15/M, miss ¥4.5/M, output ¥13.5/M); actual run was on an opencode-go subscription.
+
+## Files
+
+```
+AUDIT-REPORT.md      Full audit report (test rationale / content / review / conclusions / appendix)
+scripts/             Evaluation harness: grade.py (scoring), monitor.py (watchdog), analysis_tool.py (log analysis), task-message.md (shared task prompt)
+results/             Per-mode stats: thinking / tools / pronouns / high-frequency words (stats.json)
+CONVERSATION-LOG.md  Redacted conversation record (5 phases)
+```
+
+## Reproduction notes
+
+- Environment: DSH (`npx @deepseek-ai/dsh web`) + opencode-go / deepseek-v4-pro / reasoning_effort=max
+- Four fully isolated workspaces, parallel runs, identical task prompt (scripts/task-message.md)
+- Strictly no internet; official checkpoints T(40)=346 / T(400)=76402 / T(2000)=3237036 must be reproduced first
+- Scoring: answer.txt compared against 4439835458570 (grade.py)
+- Budget guard: steps ≤ 1500 per session (monitor.py)
+
+## External reference (from the web)
+
+Community measurement of the same problem (PE 998) on other frontier models — source: classmethod DevelopersIO, author Takeda, 2026-07-11. Single runs in coding-agent environments (not a strict benchmark); token metrics are not directly comparable across vendors.
+
+| Model | Effort | Result | Time | Tokens (ref) |
+|---|---|---|---|---|
+| Claude Fable 5 | medium | ✅ correct | 38.6 min | 61.0K |
+| Claude Fable 5 | high | ✅ correct | 52.0 min | 56.2K |
+| Claude Opus 4.8 | medium | ✅ correct | 168 min | 185.8K |
+| Claude Opus 4.8 | high | ✅ correct | 98.0 min | 179.9K |
+| GPT-5.6 Sol | medium | ❌ wrong (unverified candidates; checkpoints passed but answer wrong) | ~10 min | 74.7K |
+| GPT-5.6 Sol | high | ✅ correct | ~20 min | 125.6K |
+
+Source: [I had Fable 5, Opus 4.8, and GPT 5.6 Sol solve difficult Project Euler problems and compared them](https://dev.classmethod.jp/en/articles/claude-fable-5-opus-4-8-gpt-5-6-sol-project-euler-comparison/) (DevelopersIO, 2026-07-11)
+
+In this audit, V4 Pro (max) succeeded in three modes at 46.7–101.9 min / 125K–272K output tokens, same order of magnitude as the closed flagship models above; all successful runs fully reproduced the official checkpoints and none fell into the "checkpoints pass but answer wrong" trap.[^independent]
+
+## Key conclusions
+
+1. The model is capable: three modes independently PASS with the reference answer; verification habits are reliable.
+2. **Anchored is best overall** (cost / time / engineering / verification value).
+3. Thinking style is a strong predictor: spec/collective (We) succeeded cheaply in both runs; react/singular (I / let me) burned 270K+ tokens in both, and Router failed.
+4. Router failure mode = "solution without closure": its fast algorithm was nearly correct but never verified, then it regressed to an O(n³) brute-force dead end — empirically supporting its own paper claim that misrouting the persona (react instead of spec) loses points.
+
+## Notes
+
+- This project involves a Project Euler 101+ problem (998); the report contains the answer and solution ideas. **Respect the Project Euler terms of use; do not redistribute the solution.**
+- This repository does **not** contain the models' solution code artifacts (framework, stats and report only).
+
+## License
+
+Report & data: CC BY 4.0; scripts: MIT
+
+---
+
+[^independent]: This audit was designed, executed, reviewed and written by an independent AI agent (Codex); it is not an official evaluation by DeepSeek, OpenCode, or any model vendor. Network reference data belongs to its original sources.

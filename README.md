@@ -43,6 +43,24 @@ results/             四路思维链/工具/代词/高频词统计 (stats.json)
 - 判分：answer.txt 比对 4439835458570（grade.py）
 - 额度护栏：每会话 steps ≤ 1500（monitor.py）
 
+
+## 外部参考评测（来自网络）
+
+下表为网络上已有的 **PE 998** 跨模型实测（来源：classmethod 开发者博客，作者 Takeda，2026-07-11；链接见文末）。该评测为各模型在 Coding Agent 环境下的单次运行（非严格 benchmark），token 口径不一致（Claude=输出含思考；Codex CLI=CLI 报告值），仅作横向参考。
+
+| 模型 | effort | 结果 | 耗时 | token(参考) |
+|---|---|---|---|---|
+| Claude Fable 5 | medium | ✅ 正确 | 38.6 min | 61.0K |
+| Claude Fable 5 | high | ✅ 正确 | 52.0 min | 56.2K |
+| Claude Opus 4.8 | medium | ✅ 正确 | 168 min | 185.8K |
+| Claude Opus 4.8 | high | ✅ 正确 | 98.0 min | 179.9K |
+| GPT-5.6 Sol | medium | ❌ 错误（候选未做最终验证，样例全过但答案错） | ~10 min | 74.7K |
+| GPT-5.6 Sol | high | ✅ 正确 | ~20 min | 125.6K |
+
+出处：[I had Fable 5, Opus 4.8, and GPT 5.6 Sol solve difficult Project Euler problems and compared them](https://dev.classmethod.jp/en/articles/claude-fable-5-opus-4-8-gpt-5-6-sol-project-euler-comparison/)（DevelopersIO, 2026-07-11）
+
+对照本评测：V4 Pro（max）三路成功模式耗时 46.7–101.9 min、输出 125K–272K token，与上述闭源旗舰的 medium/high 档处于同一量级；本评测中三路成功者均完整复现官方检查点，未出现"样例过但答案错"。[^independent]
+
 ## 核心结论
 
 1. 三路独立 PASS，答案与权威一致；模型验证习惯可靠
@@ -58,3 +76,5 @@ results/             四路思维链/工具/代词/高频词统计 (stats.json)
 ## License
 
 报告与数据：CC BY 4.0；脚本：MIT
+
+[^independent]: 本评测由独立 AI 代理（Codex）设计、执行、复核并撰写，非 DeepSeek / OpenCode / 任何模型厂商的官方评测；网络参考评测数据版权归原出处所有。

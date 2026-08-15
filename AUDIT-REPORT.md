@@ -1,5 +1,7 @@
 # DeepSeek Harness × Project Euler 998 四模式评测 · 完整审计报告
-# 审计日期：2026-08-15 ｜ 报告版本：v1.0 ｜ 审计方：Codex 主代理 + 4×flash 子代理
+# 审计日期：2026-08-15 ｜ 报告版本：v1.1 ｜ 审计方：Codex 主代理 + 4×flash 子代理
+
+> 本评测由独立 AI 代理（Codex）设计、执行、复核并撰写，非 DeepSeek / OpenCode / 任何模型厂商的官方评测。
 
 ## 0. 摘要（简要说明）
 
@@ -34,6 +36,24 @@
 - 答案写入 answer.txt（纯数字）供脚本判分
 - 额度护栏：每会话 steps（LLM 请求代理）上限 1500；监控发现超限提示人工中断
 - 判分脚本（grade.py）与期望值隔离在工作区外，防篡改；任务文件 PROBLEM.md 锁定 sha256 基线
+
+
+### 2.4 外部参考评测（来自网络，非本评测执行）
+
+网络上已有同题（PE 998）跨模型实测（出处：classmethod DevelopersIO，作者 Takeda，2026-07-11，链接见下）。各模型在 Coding Agent 环境下单次运行，非严格基准；token 口径不一致，仅作参考。
+
+| 模型 | effort | 结果 | 耗时 | token(参考) |
+|---|---|---|---|---|
+| Claude Fable 5 | medium | ✅ 正确 | 38.6 min | 61.0K |
+| Claude Fable 5 | high | ✅ 正确 | 52.0 min | 56.2K |
+| Claude Opus 4.8 | medium | ✅ 正确 | 168 min | 185.8K |
+| Claude Opus 4.8 | high | ✅ 正确 | 98.0 min | 179.9K |
+| GPT-5.6 Sol | medium | ❌ 错误（候选未验证，样例全过但答案错） | ~10 min | 74.7K |
+| GPT-5.6 Sol | high | ✅ 正确 | ~20 min | 125.6K |
+
+出处：[I had Fable 5, Opus 4.8, and GPT 5.6 Sol solve difficult Project Euler problems and compared them](https://dev.classmethod.jp/en/articles/claude-fable-5-opus-4-8-gpt-5-6-sol-project-euler-comparison/)（DevelopersIO, 2026-07-11）
+
+对照：本评测 V4 Pro(max) 三路成功模式 46.7–101.9min / 125K–272K 输出 token，与闭源旗舰 medium/high 档同量级；且三路均完整复现检查点，未落入"样例过但答案错"陷阱。
 
 ## 3. 测试内容
 
