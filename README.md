@@ -27,12 +27,27 @@ DeepSeek Harness（DSH）四种运行模式在 **Project Euler 998 (Squaring the
 
 \* 按 DeepSeek 官方 API 单价折算（缓存命中 ¥0.15/M、未命中 ¥4.5/M、输出 ¥13.5/M）；实际运行于 opencode-go 订阅制。
 
+## Run 2 补充：Router 重测（2026-08-15 晚）
+
+原 Router 路因中断未能闭环；当晚以同一基准重跑 Router 模式（DSH 本环境，路由至 weak 带/内部路由，macOS 本地执行，同任务消息、同禁网约束、同判分脚本），**本次闭环成功**：
+
+| 项 | Run 1 Router（原审计） | **Run 2 Router（重测）** |
+|---|---|---|
+| 结果 | ❌ 中断 | ✅ **PASS** |
+| 检查点复现 | 复现 | ✅ T(40)/T(400)/T(2000) 全部复现 |
+| 答案判分 | 未提交 | ✅ grade.py PASS（值与判分基准一致，不公开） |
+| steps | 104 | **70** |
+| 工具调用 | 104 | 80（bash 49/write 11/edit 5/read 5） |
+| 输出 token（估） | 274,098 | ~234K |
+
+关键差异：重测路在数值扫描之外引入**精确代数判定**（Q(√G) 二次域），排除了"近整数陷阱"（s\* 与整数相差 ~1e-7~1e-10 的伪候选），并在 T(400) 差 1088 时定位到第二类整数构型（正方形角点配置），补全后三个检查点精确吻合，T(10^6) 判分 PASS。详见 `results/ROUTER-RUN2-REPORT.md` 与 `results/router-run2-stats.json`。
+
 ## 文件
 
 ```
 AUDIT-REPORT.md      完整审计报告（测试逻辑/测试内容/分项审议/结论/附录）
 scripts/             评测脚手架：grade.py(判分) monitor.py(监控) analysis_tool.py(日志分析) task-message.md(统一任务消息)
-results/             四路思维链/工具/代词/高频词统计 (stats.json)
+results/             四路思维链/工具/代词/高频词统计 (stats.json)；Run 2 Router 重测记录 (ROUTER-RUN2-REPORT.md, router-run2-stats.json)
 ```
 
 ## 测试环境（2026-08-15）

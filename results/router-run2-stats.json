@@ -1,0 +1,190 @@
+{
+ "mode": "router",
+ "event_count": 12548,
+ "event_types": {
+  "session": 1,
+  "permission/preset": 1,
+  "sandbox/mode": 1,
+  "approval/policy": 1,
+  "agent-preset/selected": 1,
+  "session/end-seed": 1,
+  "agent/inbox/spliced": 8,
+  "turn/start": 1,
+  "step/start": 70,
+  "user/message": 5,
+  "session/title": 2,
+  "request/header": 2,
+  "request/context": 1,
+  "session/title-llm-request": 1,
+  "assistant/chunk": 1436,
+  "reasoning-chunks": 9605,
+  "tool-call-chunks": 982,
+  "assistant/message": 70,
+  "tool/call": 80,
+  "tool/result": 79,
+  "step/end": 69,
+  "text-chunks": 128,
+  "goal/change": 1,
+  "todo/write": 2
+ },
+ "assistant_messages": 52,
+ "total_assistant_chars": 596537,
+ "tool_calls": 80,
+ "tool_counter": {
+  "bash": 49,
+  "read": 5,
+  "dev_router_status": 2,
+  "dev_plugin_status": 1,
+  "dev_router_mode": 1,
+  "create_goal": 1,
+  "write": 11,
+  "todo_write": 2,
+  "edit": 5,
+  "job_output": 3
+ },
+ "signals": {
+  "we(lower)": 67,
+  "We(cap)": 3,
+  "let me": 321,
+  "let's": 0,
+  "our": 56,
+  "The(cap)": 414,
+  "I(cap)": 358,
+  "I'm": 10,
+  "I'll": 41,
+  "you": 5,
+  "we'll": 0,
+  "we're": 8,
+  "the model": 21,
+  "assistant": 0,
+  "user": 36,
+  "think": 78,
+  "verify": 66,
+  "check": 289,
+  "guess": 0,
+  "hypothes": 2
+ },
+ "highfreq": [
+  [
+   "hmm",
+   1650
+  ],
+  [
+   "max",
+   1077
+  ],
+  [
+   "cos",
+   1036
+  ],
+  [
+   "sin",
+   810
+  ],
+  [
+   "flush",
+   774
+  ],
+  [
+   "let",
+   641
+  ],
+  [
+   "integer",
+   617
+  ],
+  [
+   "value",
+   551
+  ],
+  [
+   "crossing",
+   523
+  ],
+  [
+   "edge",
+   515
+  ],
+  [
+   "exact",
+   500
+  ],
+  [
+   "min",
+   468
+  ],
+  [
+   "wait",
+   464
+  ],
+  [
+   "side",
+   440
+  ],
+  [
+   "triangles",
+   436
+  ],
+  [
+   "valley",
+   428
+  ],
+  [
+   "triangle",
+   388
+  ],
+  [
+   "square",
+   386
+  ],
+  [
+   "corner",
+   317
+  ],
+  [
+   "check",
+   296
+  ],
+  [
+   "exactly",
+   285
+  ],
+  [
+   "rational",
+   243
+  ],
+  [
+   "bp",
+   240
+  ],
+  [
+   "router",
+   226
+  ],
+  [
+   "values",
+   214
+  ],
+  [
+   "angle",
+   206
+  ],
+  [
+   "candidates",
+   196
+  ],
+  [
+   "bc",
+   192
+  ],
+  [
+   "config",
+   192
+  ],
+  [
+   "base",
+   191
+  ]
+ ],
+ "steps": 70
+}
