@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）四种运行模式在 **Project Euler 998 (Squaring the Triangle)** 上的对比审计。
 任务：求 T(10^6)（最小包围正方形边长为整数的非全等整数三角形周长之和）。
-权威答案：**4439835458570**（双源验证）。
+权威答案：**<REDACTED>**（已通过两个独立来源验证；按 Project Euler 条款不在本仓库公开）。
 
 ## 评测对象
 
@@ -57,7 +57,7 @@ results/             四路思维链/工具/代词/高频词统计 (stats.json)
 - 环境：DSH（npx @deepseek-ai/dsh web）+ opencode-go / deepseek-v4-pro / reasoning_effort=max
 - 四工作区完全隔离并行，四路使用同一任务消息（scripts/task-message.md）
 - 任务硬性禁网；强制先复现官方检查点 T(40)=346 / T(400)=76402 / T(2000)=3237036
-- 判分：answer.txt 比对 4439835458570（grade.py）
+- 判分：answer.txt 与独立判分基准比对（值未公开，grade.py）
 - 额度护栏：每会话 steps ≤ 1500（monitor.py）
 
 
@@ -80,7 +80,7 @@ results/             四路思维链/工具/代词/高频词统计 (stats.json)
 
 ## 核心结论
 
-1. 三路独立 PASS，答案与权威一致；模型验证习惯可靠
+1. 三路独立 PASS（与独立判分基准一致，基准值未公开）；模型验证习惯可靠
 2. **Anchored 全面最优**（成本/耗时/工程/验证性价比）
 3. 思维风格是强预测因子：spec 集体风格（We）两路省且成功；react 单数风格（I/let me）烧 token 多，Router 失败
 4. Router 失败模式=有解法没闭环：快速算法接近正确但未验证，退回 O(n³) 暴力死路
@@ -99,6 +99,7 @@ results/             四路思维链/工具/代词/高频词统计 (stats.json)
 4. **数据局限**：成本按官方 API 单价折算，实际订阅制费用另计；网络参考评测数据版权归原出处所有，本仓库仅作引用。
 5. **内容合规**：本仓库涉及 Project Euler 101+ 题目（998），含答案与解题思路，请遵守 Project Euler 使用条款；发布者不对他人违规扩散负责。
 6. **责任免除**：使用本仓库任何内容所产生的直接或间接后果，由使用者自行承担。
+7. **Project Euler 合规**：PE 998 属 Project Euler 101+ 题目；本仓库已按官方条款移除答案与解法细节（以 <REDACTED> 代替），请勿试图在本仓库获取或传播该题答案/解法。
 
 ## License
 

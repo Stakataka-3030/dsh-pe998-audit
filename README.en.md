@@ -2,7 +2,7 @@
 
 An independent audit of **four DeepSeek Harness (DSH) modes** on **Project Euler 998 (Squaring the Triangle)**.
 Task: find T(10^6) (sum of perimeters of non-congruent integer-sided triangles whose minimum bounding square has integer side length ≤ n).
-Reference answer: **4439835458570** (verified from two independent sources).
+Reference answer: **<REDACTED>** (verified from two independent sources; not published here per Project Euler terms).
 
 > [中文版 README](README.md)
 
@@ -60,7 +60,7 @@ CONVERSATION-LOG.md  Redacted conversation record (5 phases)
 - Environment: DSH (`npx @deepseek-ai/dsh web`) + opencode-go / deepseek-v4-pro / reasoning_effort=max
 - Four fully isolated workspaces, parallel runs, identical task prompt (scripts/task-message.md)
 - Strictly no internet; official checkpoints T(40)=346 / T(400)=76402 / T(2000)=3237036 must be reproduced first
-- Scoring: answer.txt compared against 4439835458570 (grade.py)
+- Scoring: answer.txt compared against an independent reference value (not published; grade.py)
 - Budget guard: steps ≤ 1500 per session (monitor.py)
 
 ## External reference (from the web)
@@ -82,7 +82,7 @@ In this audit, V4 Pro (max) succeeded in three modes at 46.7–101.9 min / 125K�
 
 ## Key conclusions
 
-1. The model is capable: three modes independently PASS with the reference answer; verification habits are reliable.
+1. The model is capable: three modes independently PASS against an independent reference value (not published); verification habits are reliable.
 2. **Anchored is best overall** (cost / time / engineering / verification value).
 3. Thinking style is a strong predictor: spec/collective (We) succeeded cheaply in both runs; react/singular (I / let me) burned 270K+ tokens in both, and Router failed.
 4. Router failure mode = "solution without closure": its fast algorithm was nearly correct but never verified, then it regressed to an O(n³) brute-force dead end — empirically supporting its own paper claim that misrouting the persona (react instead of spec) loses points.
@@ -101,6 +101,7 @@ In this audit, V4 Pro (max) succeeded in three modes at 46.7–101.9 min / 125K�
 4. **Data limits**: Costs are estimated at official API rates; actual subscription billing differs. Network reference data belongs to its original sources and is cited here for reference only.
 5. **Compliance**: This repository involves a Project Euler 101+ problem (998) and contains the answer and solution ideas. Respect the Project Euler terms of use; the publisher is not responsible for unauthorized redistribution by others.
 6. **Liability**: Use of any content in this repository is at your own risk and discretion.
+7. **Project Euler compliance**: PE 998 is a problem 101+; per official terms this repository has removed the answer and solution details (shown as <REDACTED>). Please do not seek or redistribute the answer/solution here.
 
 ## License
 

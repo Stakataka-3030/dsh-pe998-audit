@@ -8,13 +8,13 @@
 1. 非官方评测：本报告由独立 AI 代理（Codex）设计、执行、复核并撰写，与任何厂商/插件作者无隶属关系。
 2. 结果仅代表 2026-08-15、特定环境（opencode-go / deepseek-v4-pro / max / Windows）的有限次数运行，不保证可复现。
 3. 不构成对任何模型、插件或服务的推荐/贬损；成本为官方单价折算，实际订阅另计。
-4. 涉及 Project Euler 101+（998），请遵守其使用条款；发布者不对违规扩散负责。
+4. 涉及 Project Euler 101+（998），本报告已按官方条款移除答案与解法细节（<REDACTED>）；请遵守其使用条款，发布者不对违规扩散负责。
 
 ## 0. 摘要（简要说明）
 
 对 DeepSeek Harness（DSH）四种运行模式——本体 Standard、xiaobright 插件 Anchored Standard / Zero Anchored Standard、yjh051108 插件 Router Standard——使用 Project Euler 998（Squaring the Triangle，求 T(10^6)）作为"短途极难"基准，在 opencode-go / deepseek-v4-pro / reasoning_effort=max 下四路并行隔离评测。
 
-结果：三路（standard/anchored/zero）独立得出权威答案 4439835458570，全部 PASS；router 被用户中断（暴力枚举死路）。Anchored 在成本（¥3.43）、总耗时（46.7m）、工程质量、验证性价比上全面最优；Router 最贵（¥8.74、160.1m）且失败，实证其自动路由在数学推导任务上选错人格（react 而非 spec）的论断。
+结果：三路（standard/anchored/zero）独立得出权威答案 <REDACTED>，全部 PASS；router 被用户中断（暴力枚举死路）。Anchored 在成本（¥3.43）、总耗时（46.7m）、工程质量、验证性价比上全面最优；Router 最贵（¥8.74、160.1m）且失败，实证其自动路由在数学推导任务上选错人格（react 而非 spec）的论断。
 
 ## 1. 评测背景与目标
 
@@ -31,8 +31,8 @@
 - **可自动化**：本地 Python/C++ 即可求解验证，无需特殊环境
 
 ### 2.2 判分基准的建立（双源验证）
-1. eulersolve.org 参考实现（Euler998.py）：跑通全部三个官方检查点后输出 T(10^6)=4439835458570
-2. lucky-bai/projecteuler-solutions 答案库：998=4439835458570
+1. eulersolve.org 参考实现（Euler998.py）：跑通全部三个官方检查点后输出 T(10^6)（值未公开）
+2. lucky-bai/projecteuler-solutions 答案库：与来源 1 完全一致（值未公开）
 → 两独立来源完全一致，判分基准可靠
 
 ### 2.3 评测公平性设计
@@ -74,7 +74,7 @@
 ```
 
 ### 3.3 评测脚手架（work/pe998-eval/，模型不可见）
-- grade.py：读 {workspace}/pe998-eval/answer.txt → 比对 4439835458570 → PASS/FAIL
+- grade.py：读 {workspace}/pe998-eval/answer.txt → 比对 <REDACTED> → PASS/FAIL
 - monitor.py：每 30-60s 扫描 projcache，输出 steps/输出token/answer 状态；steps≥1500 报 OVER-LIMIT
 - analysis_tool.py：解码 zstd 会话日志，统计事件/工具/代词/高频词/思维链抽样
 - Euler998.py：参考实现（检查点全过）；PROBLEM.md.sha256：防篡改基线
@@ -104,7 +104,7 @@
 | 项 | DSH本体·Standard | xiaobright·Anchored | xiaobright·Zero Anchored | yjh051108·Router |
 |---|---|---|---|---|
 | 结果 | ✅ PASS | ✅ PASS | ✅ PASS | ❌ 中断 |
-| 答案 | 4439835458570 | 4439835458570 | 4439835458570 | — |
+| 答案 | <REDACTED> | <REDACTED> | <REDACTED> | — |
 | steps | 89 | 98 | 163 | 104 |
 | 输出 token | 272,418 | 125,586 | 133,960 | 274,098 |
 | 未缓存入 token | 102,922 | 63,516 | 45,448 | 197,351 |
@@ -119,12 +119,13 @@
 
 ## 5. 分项审议
 
-### 5.1 解题思路（四路独立收敛同一数学核心）
-最小包围正方形边长=整数 m ⟺ 三角形存在整数高 m 且相关量构成毕氏分解（b²=u²+m²、c²=(a−u)²+m²）。
-- Standard：M(θ) 严格推导 → Case A/B → (n+d√W)/D 零浮点比较 → Aa+平衡族 → m² 因子对枚举
-- Anchored：有限候选方向 → A 类(共享直角边)+B 类(补边毕氏) → Euclid 生成 → 初筛+精确判定
-- Zero Anchored：三类候选 → sympy 分类(axis 高=m/corner 三边毕氏) → 双管线求和
-- Router：三类候选 → 解析枚举 F/C 型(final.c 接近成熟) → 未闭环 → 退回暴力死路
+### 5.1 解题思路（高层概述，具体方法按 PE 条款从略）
+
+四路均独立完成同一路线：官方检查点复现（题面自带 T(40)=346 / T(400)=76402 / T(2000)=3237036）→ 几何建模 → 参数化枚举 → 精确验证。四路在数学结构上收敛于同一参数化核心；各模式的具体推导、公式与算法细节按 Project Euler 条款不在本报告公开。
+- Standard：完成严格推导与零浮点比较，最终参数化枚举（细节略）
+- Anchored：完成几何候选分类与精确整数判定（细节略）
+- Zero Anchored：完成代数分类与双管线交叉验证（细节略）
+- Router：完成解析枚举初版，但未闭环验证（细节略）
 
 ### 5.2 验证量审议
 | 模式 | 判定 | 依据 |
@@ -139,11 +140,11 @@
 ### 5.3 思维链路分析
 人称二分：Standard/Router=react 单数(I 441/405、let me 239/167、hmm/wait 密集)；Anchored/Zero=spec 集体(We 380/377、let me≈0、let's 18/520)。
 格式：Standard 散文+内联公式；Anchored 大段推理(推理:输出≈4:1)；Zero 规划祈使("We need…Let's plan")；Router 边走边推翻。
-高频词：均几何+枚举+验证词；Standard 有 balanced/aa、Anchored 有 mbs/altitude/orientation、Zero 有 corner/axis/base/diagonal、Router 有 flush/corner。
+高频词：四路均以几何+枚举+验证类术语为主，各模式存在命名/术语上的细微差异（具体术语按 PE 条款从略）。
 check/verify 信号：Standard 488/66、Anchored 95/54、Zero 99/75、Router 650/87。
 
 ### 5.4 程序写法与效率
-- Standard：formula.cpp 生产级(SPF+因子递归+__int128+自研BigInt+哈希去重)、explore.py 结构最佳；缺点：BigInt 重复粘贴 3 份、无断言
+- Standard：formula.cpp 生产级（高效数论方法+精确大整数处理，具体算法从略）、explore.py 结构最佳；缺点：大整数实现重复粘贴 3 份、无断言
 - Anchored：工程最扎实——O(Σd(s)²) 非暴力、__int128+U256 精确比较、三套独立 filter 交叉
 - Zero Anchored：full_solve.cpp 判定零浮点、21 位打包去重、早停；scipy/mpmath/sympy 分工
 - Router：brute2.c O(n³) 死路(4.7e17 次)且 200 行手写 u256 过度工程；final.c 本可跑 1e6 但未闭环；dbg 系列反映大整数相等判定泥潭
@@ -190,6 +191,6 @@ check/verify 信号：Standard 488/66、Anchored 95/54、Zero 99/75、Router 650
 - <repo>/work/pe998-eval/grade.py（判分）、monitor.py（监控）、analysis_tool.py（日志分析）、Euler998.py（参考实现）、brute.py（自研暴力，未通过检查点，弃用）
 
 ### 8.4 验证基准
-- 4439835458570（eulersolve 实现过检查点 + lucky-bai 答案库，双源一致）
+- 独立判分基准（eulersolve 实现过检查点 + lucky-bai 答案库，双源一致）；值按 PE 条款未公开
 - 检查点：T(40)=346、T(400)=76402、T(2000)=3237036（官方题面给出）
 
