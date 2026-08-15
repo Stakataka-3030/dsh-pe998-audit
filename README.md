@@ -35,6 +35,23 @@ scripts/             评测脚手架：grade.py(判分) monitor.py(监控) analy
 results/             四路思维链/工具/代词/高频词统计 (stats.json)
 ```
 
+## 测试环境（2026-08-15）
+
+| 类别 | 值 |
+|---|---|
+| 操作系统 | Windows 11 家庭版 中文版（Build 26200） |
+| CPU | Intel Core i9-14900HX（24 核 / 32 线程） |
+| 内存 | 31.7 GB |
+| Node.js | v22.20.0 |
+| Python | 3.11.5 |
+| C++ 编译器 | g++ 15.1.0（MinGW-w64） |
+| PowerShell | 7.6.4 |
+| DeepSeek Harness | 0.1.0-rc.6（npx @deepseek-ai/dsh web） |
+| 模型 | opencode-go（OpenCode Zen 订阅）/ deepseek-v4-pro（0813）/ reasoning_effort=max，contextWindow 1M / maxTokens 384K |
+| 评测插件 | xiaobright/dsh-anchored-standard @43668dc（含 Zero Anchored）；yjh051108/dsh-router-standard @5737535 |
+| 运行方式 | Web UI 多工作区四会话并行；flash 子代理后台监控 |
+| 时区 / 窗口 | Asia/Shanghai；14:15–16:56（北京） |
+
 ## 复现要点
 
 - 环境：DSH（npx @deepseek-ai/dsh web）+ opencode-go / deepseek-v4-pro / reasoning_effort=max

@@ -38,6 +38,23 @@ results/             Per-mode stats: thinking / tools / pronouns / high-frequenc
 CONVERSATION-LOG.md  Redacted conversation record (5 phases)
 ```
 
+## Test environment (2026-08-15)
+
+| Item | Value |
+|---|---|
+| OS | Windows 11 Home (zh-CN), Build 26200 |
+| CPU | Intel Core i9-14900HX (24 cores / 32 threads) |
+| RAM | 31.7 GB |
+| Node.js | v22.20.0 |
+| Python | 3.11.5 |
+| C++ toolchain | g++ 15.1.0 (MinGW-w64) |
+| PowerShell | 7.6.4 |
+| DeepSeek Harness | 0.1.0-rc.6 (npx @deepseek-ai/dsh web) |
+| Model | opencode-go (OpenCode Zen subscription) / deepseek-v4-pro (0813) / reasoning_effort=max, contextWindow 1M / maxTokens 384K |
+| Plugins | xiaobright/dsh-anchored-standard @43668dc (incl. Zero Anchored); yjh051108/dsh-router-standard @5737535 |
+| Execution | Web UI, four isolated workspaces in parallel; flash sub-agent watchdog |
+| Timezone / window | Asia/Shanghai; 14:15–16:56 (Beijing) |
+
 ## Reproduction notes
 
 - Environment: DSH (`npx @deepseek-ai/dsh web`) + opencode-go / deepseek-v4-pro / reasoning_effort=max
