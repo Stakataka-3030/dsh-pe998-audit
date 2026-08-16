@@ -1,6 +1,7 @@
 # DSH × PE998 四模式评测审计
 
 DeepSeek Harness（DSH）四种运行模式在 **Project Euler 998 (Squaring the Triangle)** 上的对比审计。
+另含 2026-08-16 的 **V4 Flash × dsh-routing-suite** 补充评测（见下文）。
 任务：求 T(10^6)（最小包围正方形边长为整数的非全等整数三角形周长之和）。
 权威答案：**<REDACTED>**（已通过两个独立来源验证；按 Project Euler 条款不在本仓库公开）。
 
@@ -26,6 +27,29 @@ DeepSeek Harness（DSH）四种运行模式在 **Project Euler 998 (Squaring the
 | 思维风格 | I/let me | We/our | We/let's | I/let me |
 
 \* 按 DeepSeek 官方 API 单价折算（缓存命中 ¥0.15/M、未命中 ¥4.5/M、输出 ¥13.5/M）；实际运行于 opencode-go 订阅制。
+
+## V4 Flash 补充评测（2026-08-16）
+
+在相同环境（DSH rc.6 / opencode-go / reasoning_effort=max）下追加一轮 **deepseek-v4-flash × dsh-routing-suite** 评测（套件 v0.1.0：Router Standard / Router Spec 预设 + super-injector v0.3.3）。
+四路：A=官方 Standard（对照）、B=Router Standard、C=Router Spec、D=Router Spec+锁 react（dev_router_mode react）。墙钟上限 90 分钟。
+
+| 项 | A Standard | B Router Std | C Router Spec | D Spec+react |
+|---|---|---|---|---|
+| 结果 | ⚠️ 算出未提交 | ✅ PASS | ❌ 未完成 | ✅ PASS |
+| 答案 | <REDACTED> | <REDACTED> | — | <REDACTED> |
+| 墙钟 | ~90m | **33.6m** | ~91m | 77.5m |
+| 输出 token | 205,618 | **83,654** | 208,701 | 215,050 |
+| 折算成本* | ¥7.15 | **¥5.55** | ¥7.15 | ¥9.42 |
+| 验证量 | 过度 | 恰当偏充分 | 充分但慢 | 恰当 |
+| 思维风格 | I / let me | We / let's（零 let me） | 雷霆大思考 | I / let me |
+
+关键结论：
+- **Router Standard 是 Flash 上最优**：33.6m / 83.7K 输出 / 零 let me / 双语言交叉验证；
+- 同一插件在 Pro 上失败（Router 中断）、在 Flash 上两路完成——**插件价值强依赖模型**；
+- Router Spec 在 Flash 上失败：雷霆大思考吞掉 65–75% 输出预算且最终算法无法在时限内跑完；
+- 对照 Standard 已算出答案，但因验证过度与自造的产物文件覆盖事故未提交。
+
+详细见 [AUDIT-REPORT-FLASH.md](AUDIT-REPORT-FLASH.md)。
 
 ## 文件
 
@@ -95,7 +119,7 @@ results/             四路思维链/工具/代词/高频词统计 (stats.json)
 ## 免责声明
 
 1. **非官方评测**：本评测由独立 AI 代理（Codex）设计、执行、复核并撰写，与 DeepSeek、OpenCode、GitHub、任何模型厂商及本仓库引用的插件作者均无隶属或委托关系。
-2. **时效与环境**：结果仅代表 2026-08-15、opencode-go / deepseek-v4-pro / reasoning_effort=max、Windows 环境的单次（或有限次数）运行；模型与平台随时可能更新，结论不保证可复现。
+2. **时效与环境**：结果仅代表 2026-08-15（v4-pro）与 2026-08-16（v4-flash）两次独立评测、opencode-go / reasoning_effort=max、Windows 环境的有限次数运行；模型与平台随时可能更新，结论不保证可复现。
 3. **不构成建议**：报告中的对比、成本估算与结论不构成对任何模型、插件、服务或订阅方案的推荐或贬损；请基于自身场景独立验证。
 4. **数据局限**：成本按官方 API 单价折算，实际订阅制费用另计；网络参考评测数据版权归原出处所有，本仓库仅作引用。
 5. **内容合规**：本仓库涉及 Project Euler 101+ 题目（998），含答案与解题思路，请遵守 Project Euler 使用条款；发布者不对他人违规扩散负责。
@@ -107,4 +131,5 @@ results/             四路思维链/工具/代词/高频词统计 (stats.json)
 报告与数据：CC BY 4.0；脚本：MIT
 
 [^independent]: 本评测由独立 AI 代理（Codex）设计、执行、复核并撰写，非 DeepSeek / OpenCode / 任何模型厂商的官方评测；网络参考评测数据版权归原出处所有。
+
 

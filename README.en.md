@@ -1,6 +1,6 @@
 # DSH × PE998 Four-Mode Evaluation Audit
 
-An independent audit of **four DeepSeek Harness (DSH) modes** on **Project Euler 998 (Squaring the Triangle)**.
+An independent audit of **four DeepSeek Harness (DSH) modes** on **Project Euler 998 (Squaring the Triangle)**, plus a **V4 Flash × dsh-routing-suite** follow-up (2026-08-16, see below).
 Task: find T(10^6) (sum of perimeters of non-congruent integer-sided triangles whose minimum bounding square has integer side length ≤ n).
 Reference answer: **<REDACTED>** (verified from two independent sources; not published here per Project Euler terms).
 
@@ -28,6 +28,29 @@ Reference answer: **<REDACTED>** (verified from two independent sources; not pub
 | Thinking style | I / let me | We / our | We / let's | I / let me |
 
 \* Cost estimated at official DeepSeek API rates (cache-hit ¥0.15/M, miss ¥4.5/M, output ¥13.5/M); actual run was on an opencode-go subscription.
+
+## V4 Flash follow-up eval (2026-08-16)
+
+A follow-up round on **deepseek-v4-flash × dsh-routing-suite** in the same environment (DSH rc.6 / opencode-go / reasoning_effort=max). Suite v0.1.0: Router Standard / Router Spec presets + super-injector v0.3.3.
+Four runs: A=official Standard (baseline), B=Router Standard, C=Router Spec, D=Router Spec + locked react (`dev_router_mode react`). Wall-clock cap 90 min.
+
+| Item | A Standard | B Router Std | C Router Spec | D Spec+react |
+|---|---|---|---|---|
+| Result | ⚠️ computed, not submitted | ✅ PASS | ❌ not finished | ✅ PASS |
+| Answer | <REDACTED> | <REDACTED> | — | <REDACTED> |
+| Wall time | ~90m | **33.6m** | ~91m | 77.5m |
+| Output tokens | 205,618 | **83,654** | 208,701 | 215,050 |
+| Est. cost* | ¥7.15 | **¥5.55** | ¥7.15 | ¥9.42 |
+| Verification | excessive | adequate+ | sufficient but slow | appropriate |
+| Thinking style | I / let me | We / let's (zero let me) | thunder-thinking | I / let me |
+
+Key findings:
+- **Router Standard is the best on Flash**: 33.6m / 83.7K output tokens / zero "let me" / cross-validated in two languages;
+- The same plugin failed on Pro (Router aborted) but both Router runs finished on Flash — **plugin value depends heavily on the model**;
+- Router Spec failed on Flash: thunder-thinking consumed 65–75% of the output budget and the final enumerator could not finish at n=10^6 in time;
+- Baseline Standard computed the answer but never submitted it, due to excessive verification and a self-inflicted output-file overwrite.
+
+See [AUDIT-REPORT-FLASH.md](AUDIT-REPORT-FLASH.md).
 
 ## Files
 
@@ -97,7 +120,7 @@ In this audit, V4 Pro (max) succeeded in three modes at 46.7–101.9 min / 125K�
 ## Disclaimer
 
 1. **Unofficial evaluation**: This audit was designed, executed, reviewed and written by an independent AI agent (Codex). It has no affiliation with or commission from DeepSeek, OpenCode, GitHub, any model vendor, or the authors of the plugins referenced in this repository.
-2. **Time & environment**: Results reflect single (or limited) runs on 2026-08-15, opencode-go / deepseek-v4-pro / reasoning_effort=max, Windows. Models and platforms may change at any time; reproducibility is not guaranteed.
+2. **Time & environment**: Results reflect limited runs from two independent evaluations: 2026-08-15 (v4-pro) and 2026-08-16 (v4-flash), opencode-go / reasoning_effort=max, Windows. Models and platforms may change at any time; reproducibility is not guaranteed.
 3. **Not advice**: Comparisons, cost estimates and conclusions herein are neither recommendations nor disparagement of any model, plugin, service, or subscription plan. Verify independently for your own use case.
 4. **Data limits**: Costs are estimated at official API rates; actual subscription billing differs. Network reference data belongs to its original sources and is cited here for reference only.
 5. **Compliance**: This repository involves a Project Euler 101+ problem (998) and contains the answer and solution ideas. Respect the Project Euler terms of use; the publisher is not responsible for unauthorized redistribution by others.
@@ -111,4 +134,5 @@ Report & data: CC BY 4.0; scripts: MIT
 ---
 
 [^independent]: This audit was designed, executed, reviewed and written by an independent AI agent (Codex); it is not an official evaluation by DeepSeek, OpenCode, or any model vendor. Network reference data belongs to its original sources.
+
 
