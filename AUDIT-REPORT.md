@@ -82,7 +82,7 @@
 
 ### 3.4 执行环境
 - 操作系统：Windows 11 家庭版 中文版（Build 26200）；CPU：Intel Core i9-14900HX（24C/32T）；内存 31.7GB
-- DSH：0.1.0-rc.6（npx @deepseek-ai/dsh web，Web UI 127.0.0.1:3080），多工作区多会话并行
+- DSH：0.1.0-rc.6（npx @deepseek-ai/dsh web，Web UI localhost:3080），多工作区多会话并行
 - 模型：opencode-go（OpenCode Zen 订阅）/ deepseek-v4-pro（0813）/ reasoning_effort=max（settings.yaml agent-default-model；contextWindow 1M / maxTokens 384K）
 - 工具链：Node v22.20.0、Python 3.11.5、g++ 15.1.0（MinGW-w64）、PowerShell 7.6.4
 - 插件：xiaobright/dsh-anchored-standard @43668dc（含 Zero Anchored）；yjh051108/dsh-router-standard @5737535
@@ -193,4 +193,5 @@ check/verify 信号：Standard 488/66、Anchored 95/54、Zero 99/75、Router 650
 ### 8.4 验证基准
 - 独立判分基准（eulersolve 实现过检查点 + lucky-bai 答案库，双源一致）；值按 PE 条款未公开
 - 检查点：T(40)=346、T(400)=76402、T(2000)=3237036（官方题面给出）
+
 

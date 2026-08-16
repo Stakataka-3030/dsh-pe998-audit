@@ -31,6 +31,7 @@ DeepSeek Harness（DSH）四种运行模式在 **Project Euler 998 (Squaring the
 
 ```
 AUDIT-REPORT.md      完整审计报告（测试逻辑/测试内容/分项审议/结论/附录）
+AUDIT-REPORT-FLASH.md  V4 Flash × dsh-routing-suite 补充评测（2026-08-16，脱敏）
 scripts/             评测脚手架：grade.py(判分) monitor.py(监控) analysis_tool.py(日志分析) task-message.md(统一任务消息)
 results/             四路思维链/工具/代词/高频词统计 (stats.json)
 ```
@@ -106,3 +107,4 @@ results/             四路思维链/工具/代词/高频词统计 (stats.json)
 报告与数据：CC BY 4.0；脚本：MIT
 
 [^independent]: 本评测由独立 AI 代理（Codex）设计、执行、复核并撰写，非 DeepSeek / OpenCode / 任何模型厂商的官方评测；网络参考评测数据版权归原出处所有。
+

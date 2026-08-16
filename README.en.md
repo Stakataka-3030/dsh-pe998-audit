@@ -33,6 +33,7 @@ Reference answer: **<REDACTED>** (verified from two independent sources; not pub
 
 ```
 AUDIT-REPORT.md      Full audit report (test rationale / content / review / conclusions / appendix)
+AUDIT-REPORT-FLASH.md  V4 Flash × dsh-routing-suite follow-up eval (2026-08-16, redacted)
 scripts/             Evaluation harness: grade.py (scoring), monitor.py (watchdog), analysis_tool.py (log analysis), task-message.md (shared task prompt)
 results/             Per-mode stats: thinking / tools / pronouns / high-frequency words (stats.json)
 CONVERSATION-LOG.md  Redacted conversation record (5 phases)
@@ -110,3 +111,4 @@ Report & data: CC BY 4.0; scripts: MIT
 ---
 
 [^independent]: This audit was designed, executed, reviewed and written by an independent AI agent (Codex); it is not an official evaluation by DeepSeek, OpenCode, or any model vendor. Network reference data belongs to its original sources.
+
