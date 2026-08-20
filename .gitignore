@@ -1,0 +1,17 @@
+# Raw/private evidence
+evidence/
+
+# Local analysis machinery and binaries
+analyze-session.mjs
+analysis/bin/
+analysis/metrics.json
+
+# Downloaded method repository and archives
+method-src/
+method-repo/
+method-repo.zip
+
+# Python/cache/build artifacts
+**/__pycache__/
+*.pyc
+*.exe
